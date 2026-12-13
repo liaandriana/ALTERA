@@ -20,6 +20,6 @@ class Admin extends Model
 
     public function kegiatan(): HasMany
     {
-        return $this->hasMany(Kegiatan::class, 'id_admin', 'id_admin');
+        return $this->hasMany(ModelKegiatan::class, 'id_admin', 'id_admin');
     }
 }

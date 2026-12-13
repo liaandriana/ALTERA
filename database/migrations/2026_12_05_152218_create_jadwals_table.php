@@ -17,6 +17,7 @@ return new class extends Migration
                 ->onDelete('restrict');
 
             $table->date('tanggal');
+            $table->time('jam');
             $table->unsignedInteger('kuota');
 
             $table->timestamps();

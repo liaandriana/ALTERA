@@ -126,7 +126,8 @@
             </div>
 
             <a href="{{ route('admin.kegiatan.create') }}"
-               class="rounded-lg bg-[#087F83] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#14566A]">
+               class="rounded-lg bg-[#087F83] px-5 py-3 text-sm 
+               font-semibold text-white shadow-sm transition hover:bg-[#14566A]">
                 + Tambah Kegiatan
             </a>
 
@@ -178,51 +179,46 @@
 
                                     @else
 
-                                        <div class="flex h-14 w-14 items-center justify-center rounded-lg bg-[#EAF5F2] text-xs text-gray-400">
+                                        <div class="flex h-14 w-14 items-center justify-center 
+                                        rounded-lg bg-[#EAF5F2] text-xs text-gray-400">
                                             No Image
                                         </div>
 
                                     @endif
 
                                 </td>
-
-
                                 <!-- NAMA KEGIATAN -->
                                 <td class="px-6 py-4">
                                     <span class="text-sm font-semibold text-[#14566A]">
                                         {{ $item->nama_kegiatan }}
                                     </span>
                                 </td>
-
-
                                 <!-- HARGA -->
                                 <td class="px-6 py-4">
                                     <span class="text-sm text-gray-600">
                                         Rp{{ number_format($item->harga, 0, ',', '.') }}
                                     </span>
                                 </td>
-
-
                                 <!-- STATUS -->
                                 <td class="px-6 py-4">
 
                                     @if ($item->status_kegiatan == 'aktif')
 
-                                        <span class="rounded-full border border-[#65CDBB] bg-[#EAF8F4] px-3 py-1 text-xs font-medium text-[#087F83]">
+                                        <span class="rounded-full border border-[#65CDBB] 
+                                        bg-[#EAF8F4] px-3 py-1 text-xs font-medium text-[#087F83]">
                                             Aktif
                                         </span>
 
                                     @else
 
-                                        <span class="rounded-full border border-gray-300 bg-gray-50 px-3 py-1 text-xs font-medium text-gray-500">
+                                        <span class="rounded-full border border-gray-300 
+                                        bg-gray-50 px-3 py-1 text-xs font-medium text-gray-500">
                                             Nonaktif
                                         </span>
 
                                     @endif
 
                                 </td>
-
-
                                 <!-- AKSI -->
                                 <td class="px-6 py-4">
 

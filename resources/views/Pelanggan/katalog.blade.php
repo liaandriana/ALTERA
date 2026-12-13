@@ -163,7 +163,9 @@
 
             @forelse ($kegiatan as $item)
 
-                <div class="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <div class="group overflow-hidden rounded-2xl 
+                border border-gray-100 bg-white shadow-sm transition 
+                duration-300 hover:-translate-y-1 hover:shadow-lg">
 
                     <!-- GAMBAR -->
                     <div class="relative h-52 overflow-hidden bg-[#EAF5F2]">
@@ -208,8 +210,8 @@
                                 </p>
                             </div>
 
-                            <a href="#"
-                               class="rounded-lg bg-[#087F83] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#14566A]">
+                            <a href="{{ route('kegiatan.detail', $item->id_kegiatan) }}"
+                                class="rounded-lg bg-[#087F83] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#14566A]">
                                 Lihat Detail
                             </a>
 

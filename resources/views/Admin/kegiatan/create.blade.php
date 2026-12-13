@@ -106,15 +106,15 @@
                         name="nama_kegiatan"
                         value="{{ old('nama_kegiatan') }}"
                         placeholder="Contoh: River Tubing Kaliurang"
-                        class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 text-sm outline-none transition focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10"
-                        required
-                    >
+                        class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 
+                        text-sm outline-none transition focus:border-[#087F83] focus:ring-2 
+                        focus:ring-[#087F83]/10"
+                        required>
 
                     @error('nama_kegiatan')
                         <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
                     @enderror
                 </div>
-
 
                 <!-- GAMBAR -->
                 <div>
@@ -128,9 +128,12 @@
                         id="gambar"
                         name="gambar"
                         accept="image/*"
-                        class="w-full rounded-lg border border-[#D5E5E1] bg-white text-sm text-gray-600 file:mr-4 file:border-0 file:bg-[#EAF5F2] file:px-4 file:py-3 file:font-medium file:text-[#087F83] hover:file:bg-[#DDF1EB]"
-                        required
-                    >
+                        class="w-full rounded-lg border 
+                        border-[#D5E5E1] bg-white text-sm text-gray-600 
+                        file:mr-4 file:border-0 file:bg-[#EAF5F2] file:px-4 
+                        file:py-3 file:font-medium file:text-[#087F83] 
+                        hover:file:bg-[#DDF1EB]"
+                        required>
 
                     <p class="mt-2 text-xs text-gray-400">
                         Format gambar: JPG, JPEG, PNG, atau WEBP.
@@ -153,12 +156,56 @@
                         id="deskripsi"
                         name="deskripsi"
                         rows="5"
-                        placeholder="Jelaskan informasi dan pengalaman kegiatan wisata..."
-                        class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 text-sm outline-none transition focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10"
-                        required
-                    >{{ old('deskripsi') }}</textarea>
+                        placeholder="Jelaskan informasi dan pengalaman kegiatan wisata.."
+                        class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 text-sm 
+                        outline-none transition focus:border-[#087F83] focus:ring-2 
+                        focus:ring-[#087F83]/10"
+                        required >{{ old('deskripsi') }}</textarea>
 
                     @error('deskripsi')
+                        <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- RENCANA KEGIATAN -->
+                <div>
+                    <label for="rencana_kegiatan"
+                        class="mb-2 block text-sm font-semibold text-[#14566A]">
+                        Rencana Kegiatan <span class="text-red-500">*</span>
+                    </label>
+
+                    <textarea
+                        id="rencana_kegiatan"
+                        name="rencana_kegiatan"
+                        rows="4"
+                        placeholder="Jelaskan tahapan atau susunan kegiatan wisata..."
+                        class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 text-sm outline-none transition focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10"
+                        required
+                    >{{ old('rencana_kegiatan') }}</textarea>
+
+                    @error('rencana_kegiatan')
+                        <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
+                    @enderror
+                </div>
+
+
+                <!-- FASILITAS -->
+                <div>
+                    <label for="fasilitas"
+                        class="mb-2 block text-sm font-semibold text-[#14566A]">
+                        Fasilitas <span class="text-red-500">*</span>
+                    </label>
+
+                    <textarea
+                        id="fasilitas"
+                        name="fasilitas"
+                        rows="4"
+                        placeholder="Jelaskan fasilitas yang disediakan..."
+                        class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 text-sm outline-none transition focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10"
+                        required
+                    >{{ old('fasilitas') }}</textarea>
+
+                    @error('fasilitas')
                         <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
                     @enderror
                 </div>

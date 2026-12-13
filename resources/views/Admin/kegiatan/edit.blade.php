@@ -149,6 +149,42 @@
                     @enderror
                 </div>
 
+                <!-- RENCANA KEGIATAN -->
+                <div>
+                    <label for="rencana_kegiatan" class="mb-2 block text-sm font-semibold">
+                        Rencana Kegiatan <span class="text-red-500">*</span>
+                    </label>
+
+                    <textarea id="rencana_kegiatan"
+                            name="rencana_kegiatan"
+                            rows="4"
+                            placeholder="Jelaskan tahapan atau susunan kegiatan wisata..."
+                            class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 text-sm outline-none focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10"
+                            required>{{ old('rencana_kegiatan', $kegiatan->rencana_kegiatan) }}</textarea>
+
+                    @error('rencana_kegiatan')
+                        <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- FASILITAS -->
+                <div>
+                    <label for="fasilitas" class="mb-2 block text-sm font-semibold">
+                        Fasilitas <span class="text-red-500">*</span>
+                    </label>
+
+                    <textarea id="fasilitas"
+                            name="fasilitas"
+                            rows="4"
+                            placeholder="Jelaskan fasilitas yang disediakan..."
+                            class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 text-sm outline-none focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10"
+                            required>{{ old('fasilitas', $kegiatan->fasilitas) }}</textarea>
+
+                    @error('fasilitas')
+                        <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
+                    @enderror
+                </div>
+
 
                 <!-- HARGA DAN LOKASI -->
                 <div class="grid grid-cols-1 gap-6 md:grid-cols-2">

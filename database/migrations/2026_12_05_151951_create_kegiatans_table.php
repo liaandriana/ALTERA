@@ -21,7 +21,7 @@ return new class extends Migration
 
             $table->string('nama_kegiatan', 100);
             $table->text('deskripsi');
-            $table->unsignedInteger('harga');
+            $table->Integer('harga');
             $table->string('lokasi', 150);
 
             $table->enum('status_kegiatan', ['aktif', 'nonaktif'])
