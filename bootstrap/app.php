@@ -12,9 +12,19 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+
+        // Middleware admin
         $middleware->alias([
             'admin' => \App\Http\Middleware\AdminMiddleware::class,
         ]);
+
+        // Pengecualian CSRF khusus webhook Midtrans
+        $middleware->preventRequestForgery(
+            except: [
+                'midtrans/notification',
+            ]
+        );
+
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

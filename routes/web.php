@@ -1,34 +1,128 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
+
 use App\Http\Controllers\KatalogController;
+use App\Http\Controllers\DetailJadwalController;
+use App\Http\Controllers\PemesananController;
+use App\Http\Controllers\MidtransNotificationController;
+
+use App\Models\ModelPemesanan;
+
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\KegiatanController;
-use App\Http\Controllers\DetailJadwalController;
+use App\Http\Controllers\Admin\JadwalController;
+use App\Http\Controllers\Admin\PemesananController as AdminPemesananController;
+
+use App\Http\Controllers\Pelanggan\GoogleAuthController;
 
 
+// ==================================================
 // HALAMAN PELANGGAN
-Route::get('/', [KatalogController::class, 'index']);
+// ==================================================
 
+// Halaman katalog wisata
+Route::get('/', [KatalogController::class, 'index'])
+    ->name('katalog.index');
+
+// Detail kegiatan dan jadwal wisata
 Route::get('/kegiatan/{id_kegiatan}', [DetailJadwalController::class, 'index'])
     ->name('kegiatan.detail');
 
 
+// ==================================================
+// LOGIN GOOGLE PELANGGAN
+// ==================================================
+
+Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirect'])
+    ->name('google.redirect');
+
+Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])
+    ->name('google.callback');
+
+Route::post('/pelanggan/logout', [GoogleAuthController::class, 'logout'])
+    ->name('pelanggan.logout');
+
+
+// ==================================================
+// LOGIN PELANGGAN
+// ==================================================
+
+Route::get('/login', [PemesananController::class, 'login'])
+    ->name('login');
+
+
+// ==================================================
+// PEMESANAN PELANGGAN
+// ==================================================
+
+// Menampilkan formulir pemesanan
+Route::get('/pemesanan/{id_jadwal}', [PemesananController::class, 'create'])
+    ->middleware('auth')
+    ->name('pemesanan.create');
+
+// Memproses dan menyimpan pemesanan
+Route::post('/pemesanan/{id_jadwal}', [PemesananController::class, 'store'])
+    ->middleware('auth')
+    ->name('pemesanan.store');
+
+// Memeriksa status pembayaran terbaru
+Route::get('/pemesanan/{id_pemesanan}/status', function ($id_pemesanan) {
+    $pemesanan = ModelPemesanan::findOrFail($id_pemesanan);
+
+    return response()->json([
+        'status' => $pemesanan->status_pemesanan,
+    ]);
+})->middleware('auth')->name('pemesanan.status');
+
+
+// ==================================================
+// WEBHOOK MIDTRANS
+// ==================================================
+
+Route::post('/midtrans/notification', [
+    MidtransNotificationController::class,
+    'handle'
+])->name('midtrans.notification');
+
+
+// ==================================================
 // LOGIN ADMIN
+// ==================================================
+
+// Menampilkan halaman login admin
 Route::get('/admin/login', [AuthController::class, 'showLogin'])
     ->name('admin.login');
 
+// Memproses login admin
 Route::post('/admin/login', [AuthController::class, 'login'])
     ->name('admin.login.process');
 
 
+// ==================================================
 // HALAMAN ADMIN (WAJIB LOGIN)
-Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
+// ==================================================
 
-    Route::post('/logout', [AuthController::class, 'logout'])
-        ->name('logout');
+Route::middleware('admin')
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
 
-    Route::resource('kegiatan', KegiatanController::class)
-        ->except(['show']);
+        // Logout admin
+        Route::post('/logout', [AuthController::class, 'logout'])
+            ->name('logout');
 
-});
+        // Pengelolaan katalog wisata
+        Route::resource('kegiatan', KegiatanController::class)
+            ->except(['show']);
+
+        // Pengelolaan jadwal dan kuota wisata
+        Route::resource('jadwal', JadwalController::class)
+            ->except(['show']);
+
+        // Pemantauan data pemesanan
+        Route::get('/pemesanan', [AdminPemesananController::class, 'index'])
+            ->name('pemesanan.index');
+
+    });

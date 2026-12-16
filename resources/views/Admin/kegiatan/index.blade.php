@@ -41,8 +41,8 @@
     </a>
 
     <!-- Jadwal & Kuota -->
-    <a href="#"
-       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#52666A] transition hover:bg-[#EAF5F2] hover:text-[#087F83]">
+    <a href="{{ route('admin.jadwal.index') }}"
+   class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#52666A] transition hover:bg-[#EAF5F2] hover:text-[#087F83]">
         <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
             <rect x="3" y="5" width="18" height="16" rx="2"/>
             <path stroke-linecap="round" d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/>
@@ -60,15 +60,18 @@
         FAQ
     </a>
 
-    <!-- Data Pemesanan -->
-    <a href="#"
-       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#52666A] transition hover:bg-[#EAF5F2] hover:text-[#087F83]">
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 4h8l4 4v12H4V4h4z"/>
-            <path stroke-linecap="round" d="M8 11h8M8 15h8M8 8h3"/>
-        </svg>
-        Data Pemesanan
-    </a>
+   <!-- Data Pemesanan -->
+<a href="{{ route('admin.pemesanan.index') }}"
+   class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#52666A] transition hover:bg-[#EAF5F2] hover:text-[#087F83]">
+
+    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8 4h8l4 4v12H4V4h4z"/>
+        <path stroke-linecap="round" d="M8 11h8M8 15h8M8 8h3"/>
+    </svg>
+
+    Data Pemesanan
+</a>
+       
 
     <!-- Laporan -->
     <a href="#"

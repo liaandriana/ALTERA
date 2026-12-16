@@ -99,7 +99,6 @@
                            class="mb-2 block text-sm font-semibold text-[#14566A]">
                         Nama Kegiatan <span class="text-red-500">*</span>
                     </label>
-
                     <input
                         type="text"
                         id="nama_kegiatan"
@@ -142,7 +141,7 @@
                     @error('gambar')
                         <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
                     @enderror
-                </div>
+                     </div>
 
 
                 <!-- DESKRIPSI -->
@@ -179,7 +178,9 @@
                         name="rencana_kegiatan"
                         rows="4"
                         placeholder="Jelaskan tahapan atau susunan kegiatan wisata..."
-                        class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 text-sm outline-none transition focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10"
+                        class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 
+                        text-sm outline-none transition focus:border-[#087F83] 
+                        focus:ring-2 focus:ring-[#087F83]/10"
                         required
                     >{{ old('rencana_kegiatan') }}</textarea>
 
@@ -201,7 +202,9 @@
                         name="fasilitas"
                         rows="4"
                         placeholder="Jelaskan fasilitas yang disediakan..."
-                        class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 text-sm outline-none transition focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10"
+                        class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 
+                        text-sm outline-none transition focus:border-[#087F83] 
+                        focus:ring-2 focus:ring-[#087F83]/10"
                         required
                     >{{ old('fasilitas') }}</textarea>
 
@@ -227,7 +230,9 @@
                             value="{{ old('harga') }}"
                             min="1"
                             placeholder="Contoh: 150000"
-                            class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 text-sm outline-none transition focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10"
+                            class="w-full rounded-lg border border-[#D5E5E1] 
+                            px-4 py-3 text-sm outline-none transition 
+                            focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10"
                             required
                         >
 
@@ -249,10 +254,10 @@
                             name="lokasi"
                             value="{{ old('lokasi') }}"
                             placeholder="Contoh: Kaliurang, Yogyakarta"
-                            class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 text-sm outline-none transition focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10"
-                            required
-                        >
-
+                            class="w-full rounded-lg border border-[#D5E5E1] 
+                            px-4 py-3 text-sm outline-none transition 
+                            focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10"
+                            required>
                         @error('lokasi')
                             <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
                         @enderror
@@ -293,13 +298,15 @@
                 <div class="flex justify-end gap-3 border-t border-[#E3EEEB] pt-6">
 
                     <a href="{{ route('admin.kegiatan.index') }}"
-                       class="rounded-lg border border-[#D5E5E1] px-5 py-3 text-sm font-medium text-gray-600 transition hover:bg-gray-50">
+                       class="rounded-lg border border-[#D5E5E1] px-5 py-3 
+                       text-sm font-medium text-gray-600 transition hover:bg-gray-50">
                         Batal
                     </a>
 
                     <button
                         type="submit"
-                        class="rounded-lg bg-[#087F83] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#14566A]"
+                        class="rounded-lg bg-[#087F83] px-6 py-3 text-sm 
+                        font-semibold text-white shadow-sm transition hover:bg-[#14566A]"
                     >
                         Simpan Kegiatan
                     </button>

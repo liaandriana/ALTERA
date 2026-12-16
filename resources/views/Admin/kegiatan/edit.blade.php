@@ -91,7 +91,9 @@
                            id="nama_kegiatan"
                            name="nama_kegiatan"
                            value="{{ old('nama_kegiatan', $kegiatan->nama_kegiatan) }}"
-                           class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 text-sm outline-none focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10"
+                           class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 
+                           text-sm outline-none focus:border-[#087F83] focus:ring-2 
+                           focus:ring-[#087F83]/10"
                            required>
 
                     @error('nama_kegiatan')
@@ -109,23 +111,23 @@
                     @if ($kegiatan->gambar)
                         <div class="mb-3">
                             <p class="mb-2 text-xs text-gray-500">Gambar saat ini:</p>
-
                             <img src="{{ asset('storage/' . $kegiatan->gambar) }}"
                                  alt="{{ $kegiatan->nama_kegiatan }}"
-                                 class="h-40 w-64 rounded-lg border border-[#E3EEEB] object-cover">
+                                 class="h-40 w-64 rounded-lg border border-[#E3EEEB] 
+                                 object-cover">
                         </div>
                     @endif
-
                     <input type="file"
                            name="gambar"
                            id="gambar"
                            accept="image/*"
-                           class="w-full rounded-lg border border-[#D5E5E1] bg-white text-sm file:mr-4 file:border-0 file:bg-[#EAF5F2] file:px-4 file:py-3 file:font-medium file:text-[#087F83]">
+                           class="w-full rounded-lg border border-[#D5E5E1] 
+                           bg-white text-sm file:mr-4 file:border-0 file:bg-[#EAF5F2] 
+                           file:px-4 file:py-3 file:font-medium file:text-[#087F83]">
 
                     <p class="mt-2 text-xs text-gray-400">
                         Kosongkan jika tidak ingin mengganti gambar.
                     </p>
-
                     @error('gambar')
                         <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
                     @enderror
@@ -141,7 +143,9 @@
                     <textarea id="deskripsi"
                               name="deskripsi"
                               rows="5"
-                              class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 text-sm outline-none focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10"
+                              class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 
+                              text-sm outline-none focus:border-[#087F83] focus:ring-2 
+                              focus:ring-[#087F83]/10"
                               required>{{ old('deskripsi', $kegiatan->deskripsi) }}</textarea>
 
                     @error('deskripsi')
@@ -159,7 +163,9 @@
                             name="rencana_kegiatan"
                             rows="4"
                             placeholder="Jelaskan tahapan atau susunan kegiatan wisata..."
-                            class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 text-sm outline-none focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10"
+                            class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 
+                            text-sm outline-none focus:border-[#087F83] focus:ring-2 
+                            focus:ring-[#087F83]/10"
                             required>{{ old('rencana_kegiatan', $kegiatan->rencana_kegiatan) }}</textarea>
 
                     @error('rencana_kegiatan')
@@ -177,7 +183,9 @@
                             name="fasilitas"
                             rows="4"
                             placeholder="Jelaskan fasilitas yang disediakan..."
-                            class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 text-sm outline-none focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10"
+                            class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 
+                            text-sm outline-none focus:border-[#087F83] focus:ring-2 
+                            focus:ring-[#087F83]/10"
                             required>{{ old('fasilitas', $kegiatan->fasilitas) }}</textarea>
 
                     @error('fasilitas')
@@ -199,7 +207,9 @@
                                name="harga"
                                min="1"
                                value="{{ old('harga', $kegiatan->harga) }}"
-                               class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 text-sm outline-none focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10"
+                               class="w-full rounded-lg border border-[#D5E5E1] 
+                               px-4 py-3 text-sm outline-none focus:border-[#087F83] 
+                               focus:ring-2 focus:ring-[#087F83]/10"
                                required>
 
                         @error('harga')
@@ -216,7 +226,9 @@
                                id="lokasi"
                                name="lokasi"
                                value="{{ old('lokasi', $kegiatan->lokasi) }}"
-                               class="w-full rounded-lg border border-[#D5E5E1] px-4 py-3 text-sm outline-none focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10"
+                               class="w-full rounded-lg border border-[#D5E5E1] 
+                               px-4 py-3 text-sm outline-none focus:border-[#087F83] 
+                               focus:ring-2 focus:ring-[#087F83]/10"
                                required>
 
                         @error('lokasi')
@@ -235,7 +247,8 @@
 
                     <select id="status_kegiatan"
                             name="status_kegiatan"
-                            class="w-full rounded-lg border border-[#D5E5E1] bg-white px-4 py-3 text-sm outline-none focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10"
+                            class="w-full rounded-lg border border-[#D5E5E1] bg-white px-4 py-3 
+                            text-sm outline-none focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10"
                             required>
 
                         <option value="aktif"
