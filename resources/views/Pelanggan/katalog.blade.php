@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -28,31 +27,73 @@
                      class="h-12 w-auto object-contain">
             </a>
 
-            <div class="hidden items-center gap-8 text-sm font-medium text-gray-600 md:flex">
-                <a href="{{ url('/katalog') }}"
-                   class="text-[#078B8B]">
-                    Beranda
-                </a>
+            
+<div class="hidden items-center gap-8 text-sm font-medium text-gray-600 md:flex">
 
-                <a href="#kegiatan" class="transition hover:text-[#078B8B]">
-                    Katalog Wisata
-                </a>
+    <a href="{{ route('katalog.index') }}"
+       class="text-[#078B8B]">
+        Beranda
+    </a>
 
-                <a href="#tentang" class="transition hover:text-[#078B8B]">
-                    Tentang Kami
-                </a>
+    <a href="#kegiatan" class="transition hover:text-[#078B8B]">
+        Katalog Wisata
+    </a>
 
-                <a href="#faq" class="transition hover:text-[#078B8B]">
-                    FAQ
-                </a>
-            </div>
+    <a href="#tentang" class="transition hover:text-[#078B8B]">
+        Tentang Kami
+    </a>
 
-            <a href="#kegiatan"
-               class="rounded-lg bg-[#087F83] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#06696D]">
-                Jelajahi Wisata
-            </a>
+    <a href="{{ route('faq.index') }}"
+       class="transition hover:text-[#078B8B]">
+        FAQ
+    </a>
 
-        </nav>
+
+</div>
+
+
+<div class="flex items-center gap-4">
+
+    <!-- TOMBOL JELAJAHI WISATA -->
+    <a href="#kegiatan"
+       class="rounded-lg bg-[#087F83] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#06696D]">
+        Jelajahi Wisata
+    </a>
+
+    @guest
+        <!-- TOMBOL LOGIN -->
+        <a href="{{ route('google.redirect') }}"
+           class="rounded-lg border border-[#087F83] px-5 py-2.5 text-sm font-semibold text-[#087F83] transition hover:bg-[#EAF5F2]">
+            Login
+        </a>
+    @endguest
+
+    @auth
+        <!-- RIWAYAT PEMESANAN -->
+        <a href="{{ route('riwayat.index') }}"
+           class="text-sm font-semibold text-[#087F83] transition hover:text-[#06696D]">
+            Riwayat Pemesanan
+        </a>
+
+        <!-- NAMA PELANGGAN -->
+        <span class="text-sm font-medium text-gray-600">
+            {{ Auth::user()->name }}
+        </span>
+
+        <!-- LOGOUT -->
+        <form action="{{ route('pelanggan.logout') }}" method="POST">
+            @csrf
+
+            <button type="submit"
+                    class="rounded-lg border border-red-300 px-4 py-2.5 text-sm font-semibold text-red-500 transition hover:bg-red-50">
+                Logout
+            </button>
+        </form>
+    @endauth
+
+</div>
+
+</nav>
     </header>
 
 

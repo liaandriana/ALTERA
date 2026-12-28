@@ -49,16 +49,16 @@
         </svg>
         Jadwal & Kuota
     </a>
-
-    <!-- FAQ -->
-    <a href="#"
-       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#52666A] transition hover:bg-[#EAF5F2] hover:text-[#087F83]">
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="9"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 9a2.5 2.5 0 1 1 4.3 1.7c-1 .9-1.8 1.3-1.8 2.8M12 17h.01"/>
-        </svg>
-        FAQ
-    </a>
+    
+<!-- FAQ -->
+<a href="{{ route('admin.faq.index') }}"
+   class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#52666A] transition hover:bg-[#EAF5F2] hover:text-[#087F83]">
+    <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 9a2.5 2.5 0 1 1 4.3 1.7c-1 .9-1.8 1.3-1.8 2.8M12 17h.01"/>
+    </svg>
+    FAQ
+</a>
 
    <!-- Data Pemesanan -->
 <a href="{{ route('admin.pemesanan.index') }}"
@@ -242,7 +242,8 @@
                                             @method('DELETE')
 
                                             <button type="submit"
-                                                class="rounded-md border border-red-200 px-3 py-2 text-xs font-medium text-red-600 transition hover:bg-red-50">
+                                                class="rounded-md border border-red-200 px-3 py-2 text-xs 
+                                                font-medium text-red-600 transition hover:bg-red-50">
                                                 Hapus
                                             </button>
 

@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Admin;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
@@ -25,11 +27,42 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
+        // Membuat key pembatas berdasarkan username dan IP
+        $key = Str::lower($request->username) . '|' . $request->ip();
+
+        // Jika sudah mencapai 5 kali gagal, kunci login selama 1 menit
+        if (RateLimiter::tooManyAttempts($key, 5)) {
+            $seconds = RateLimiter::availableIn($key);
+
+            return back()->with(
+                'error',
+                'Login terkunci. Silakan coba kembali dalam ' . $seconds . ' detik.'
+            );
+        }
+
         $admin = Admin::where('username', $request->username)->first();
 
+        // Jika username atau password salah
         if (!$admin || !Hash::check($request->password, $admin->password)) {
-            return back()->with('error', 'Username atau password salah.');
+            RateLimiter::hit($key, 60);
+
+            if (RateLimiter::tooManyAttempts($key, 5)) {
+                return back()->with(
+                    'error',
+                    'Anda telah gagal login 5 kali. Login dikunci selama 1 menit.'
+                );
+            }
+
+            $remaining = 5 - RateLimiter::attempts($key);
+
+            return back()->with(
+                'error',
+                'Username atau password salah. Sisa percobaan: ' . $remaining . ' kali.'
+            );
         }
+
+        // Reset percobaan gagal jika login berhasil
+        RateLimiter::clear($key);
 
         $request->session()->regenerate();
 

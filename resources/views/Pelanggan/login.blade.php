@@ -64,6 +64,14 @@
                         Lanjutkan dengan Google
                     </a>
 
+                   <a href="{{ route('katalog.index') }}"
+                    class="mt-3 flex w-full items-center justify-center rounded-lg
+                            border border-red-500 bg-white px-4 py-3
+                            text-sm font-medium text-red-500
+                            transition hover:bg-red-50">
+                        Batalkan
+                    </a>
+
                     <!-- INFORMASI -->
                     <div class="mt-5 bg-[#f7faf8] border border-[#e2ebe5] rounded-lg p-4 flex items-start gap-3">
 

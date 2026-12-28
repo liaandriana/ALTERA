@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ModelJadwal;
 use App\Models\ModelKegiatan;
 use Illuminate\Http\Request;
+use App\Models\ModelPemesanan;
 
 class JadwalController extends Controller
 {
@@ -100,14 +101,33 @@ class JadwalController extends Controller
     }
 
     // Menghapus jadwal
-    public function destroy(int $id)
-    {
-        $jadwal = ModelJadwal::findOrFail($id);
+// Menghapus jadwal
+public function destroy(int $id)
+{
+    $jadwal = ModelJadwal::findOrFail($id);
 
-        $jadwal->delete();
+    // Mengecek apakah jadwal sudah memiliki pemesanan
+    $adaPemesanan = ModelPemesanan::where(
+        'id_jadwal',
+        $jadwal->id_jadwal
+    )->exists();
 
+    // Jika sudah ada pelanggan yang memesan
+    if ($adaPemesanan) {
         return redirect()
             ->route('admin.jadwal.index')
-            ->with('success', 'Jadwal berhasil dihapus.');
+            ->with(
+                'error',
+                'Jadwal tidak dapat dihapus karena sudah terdapat pelanggan yang melakukan pemesanan.'
+            );
     }
+
+    // Jika belum ada pemesanan, jadwal dapat dihapus
+    $jadwal->delete();
+
+    return redirect()
+        ->route('admin.jadwal.index')
+        ->with('success', 'Jadwal berhasil dihapus.');
+}
+
 }

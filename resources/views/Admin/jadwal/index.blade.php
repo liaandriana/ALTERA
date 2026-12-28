@@ -12,6 +12,7 @@
 
 <div class="min-h-screen">
 
+
     <!-- SIDEBAR -->
     <aside class="fixed inset-y-0 left-0 z-20 flex w-64 flex-col border-r border-[#E3EEEB] bg-white px-5 py-7">
 
@@ -22,52 +23,93 @@
                  class="h-auto w-44 object-contain">
         </div>
 
-        <nav class="flex flex-col gap-2">
+       <nav class="flex flex-col gap-2">
 
-            <!-- KATALOG WISATA -->
-            <a href="{{ route('admin.kegiatan.index') }}"
-               class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#52666A] transition hover:bg-[#EAF5F2] hover:text-[#087F83]">
-                Katalog Wisata
-            </a>
+    <!-- KATALOG WISATA -->
+    <a href="{{ route('admin.kegiatan.index') }}"
+       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#52666A] transition hover:bg-[#EAF5F2] hover:text-[#087F83]">
 
-            <!-- JADWAL & KUOTA -->
-            <a href="{{ route('admin.jadwal.index') }}"
-               class="flex items-center gap-3 rounded-lg bg-[#087F83] px-4 py-3 text-sm font-semibold text-white shadow-sm">
-                Jadwal & Kuota
-            </a>
+        <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
 
-            <!-- FAQ -->
-            <a href="#"
-               class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#52666A] transition hover:bg-[#EAF5F2] hover:text-[#087F83]">
-                FAQ
-            </a>
+        Katalog Wisata
+    </a>
 
-            <!-- DATA PEMESANAN -->
-            <a href="{{ route('admin.pemesanan.index') }}"
-            class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#52666A] transition hover:bg-[#EAF5F2] hover:text-[#087F83]">
-                Data Pemesanan
-            </a>
+    <!-- JADWAL & KUOTA -->
+    <a href="{{ route('admin.jadwal.index') }}"
+       class="flex items-center gap-3 rounded-lg bg-[#087F83] px-4 py-3 text-sm font-semibold text-white shadow-sm">
 
-            <!-- LAPORAN -->
-            <a href="#"
-               class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#52666A] transition hover:bg-[#EAF5F2] hover:text-[#087F83]">
-                Laporan
-            </a>
+        <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <path stroke-linecap="round" d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/>
+        </svg>
 
-        </nav>
+        Jadwal & Kuota
+    </a>
 
-        <!-- LOGOUT -->
-        <div class="mt-auto border-t border-[#E3EEEB] pt-5">
-            <form action="{{ route('admin.logout') }}" method="POST">
-                @csrf
+    <!-- FAQ -->
+<a href="{{ route('admin.faq.index') }}"
+   class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#52666A] transition hover:bg-[#EAF5F2] hover:text-[#087F83]">
+    <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 9a2.5 2.5 0 1 1 4.3 1.7c-1 .9-1.8 1.3-1.8 2.8M12 17h.01"/>
+    </svg>
+    FAQ
+</a>
 
-                <button type="submit"
-                    onclick="return confirm('Apakah Anda yakin ingin logout?')"
-                    class="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-red-600 transition hover:bg-red-50">
-                    Logout
-                </button>
-            </form>
-        </div>
+    <!-- DATA PEMESANAN -->
+    <a href="{{ route('admin.pemesanan.index') }}"
+       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#52666A] transition hover:bg-[#EAF5F2] hover:text-[#087F83]">
+
+        <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M8 4h8l4 4v12H4V4h4z"/>
+            <path stroke-linecap="round"
+                  d="M8 11h8M8 15h8M8 8h3"/>
+        </svg>
+
+        Data Pemesanan
+    </a>
+
+    <!-- LAPORAN -->
+    <a href="#"
+       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#52666A] transition hover:bg-[#EAF5F2] hover:text-[#087F83]">
+
+        <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 19V5M4 19h17"/>
+            <rect x="7" y="11" width="3" height="6" rx="0.5"/>
+            <rect x="13" y="7" width="3" height="10" rx="0.5"/>
+            <rect x="19" y="3" width="2" height="14" rx="0.5"/>
+        </svg>
+
+        Laporan
+    </a>
+
+</nav>
+
+<!-- LOGOUT -->
+<div class="mt-auto border-t border-[#E3EEEB] pt-5">
+    <form action="{{ route('admin.logout') }}" method="POST">
+        @csrf
+
+        <button type="submit"
+            onclick="return confirm('Apakah Anda yakin ingin logout?')"
+            class="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-red-600 transition hover:bg-red-50">
+
+            <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor"
+                 stroke-width="1.7" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5m5 5H3"/>
+            </svg>
+
+            Logout
+        </button>
+    </form>
+</div>
 
     </aside>
 
@@ -90,7 +132,31 @@
                class="rounded-lg bg-[#087F83] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#14566A]">
                 + Tambah Jadwal
             </a>
+
+            
         </div>
+
+        {{-- NOTIFIKASI ERROR --}}
+@if(session('error'))
+    <div class="mb-6 flex items-start gap-3 rounded-xl
+                border border-red-200 bg-red-50 p-4 text-red-700">
+
+        <span class="shrink-0 text-xl">⚠️</span>
+
+        <div>
+            <p class="font-semibold">
+                Jadwal Tidak Dapat Dihapus
+            </p>
+
+            <p class="mt-1 text-sm">
+                {{ session('error') }}
+            </p>
+        </div>
+
+    </div>
+@endif
+
+        
 
         <!-- NOTIFIKASI -->
         @if (session('success'))

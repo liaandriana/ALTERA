@@ -20,47 +20,84 @@
                  class="h-auto w-44 object-contain">
         </div>
 
-        <nav class="flex flex-col gap-2">
+       
+<nav class="flex flex-col gap-2">
 
-            <a href="{{ route('admin.kegiatan.index') }}"
-               class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#52666A] transition hover:bg-[#EAF5F2] hover:text-[#087F83]">
-                Katalog Wisata
-            </a>
+    <!-- KATALOG WISATA -->
+    <a href="{{ route('admin.kegiatan.index') }}"
+       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#52666A] transition hover:bg-[#EAF5F2] hover:text-[#087F83]">
+        <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        Katalog Wisata
+    </a>
 
-            <a href="{{ route('admin.jadwal.index') }}"
-               class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#52666A] transition hover:bg-[#EAF5F2] hover:text-[#087F83]">
-                Jadwal & Kuota
-            </a>
+    <!-- JADWAL & KUOTA -->
+    <a href="{{ route('admin.jadwal.index') }}"
+       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#52666A] transition hover:bg-[#EAF5F2] hover:text-[#087F83]">
+        <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <path stroke-linecap="round" d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/>
+        </svg>
+        Jadwal & Kuota
+    </a>
 
-            <a href="#"
-               class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#52666A] transition hover:bg-[#EAF5F2] hover:text-[#087F83]">
-                FAQ
-            </a>
+    <!-- FAQ -->
+<a href="{{ route('admin.faq.index') }}"
+   class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#52666A] transition hover:bg-[#EAF5F2] hover:text-[#087F83]">
+    <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 9a2.5 2.5 0 1 1 4.3 1.7c-1 .9-1.8 1.3-1.8 2.8M12 17h.01"/>
+    </svg>
+    FAQ
+</a>
 
-            <a href="{{ route('admin.pemesanan.index') }}"
-               class="flex items-center gap-3 rounded-lg bg-[#087F83] px-4 py-3 text-sm font-semibold text-white shadow-sm">
-                Data Pemesanan
-            </a>
+    <!-- DATA PEMESANAN (AKTIF) -->
+    <a href="{{ route('admin.pemesanan.index') }}"
+       class="flex items-center gap-3 rounded-lg bg-[#087F83] px-4 py-3 text-sm font-semibold text-white shadow-sm">
+        <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 4h8l4 4v12H4V4h4z"/>
+            <path stroke-linecap="round" d="M8 11h8M8 15h8M8 8h3"/>
+        </svg>
+        Data Pemesanan
+    </a>
 
-            <a href="#"
-               class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#52666A] transition hover:bg-[#EAF5F2] hover:text-[#087F83]">
-                Laporan
-            </a>
+    <!-- LAPORAN -->
+    <a href="#"
+       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#52666A] transition hover:bg-[#EAF5F2] hover:text-[#087F83]">
+        <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 19V5M4 19h17"/>
+            <rect x="7" y="11" width="3" height="6" rx="0.5"/>
+            <rect x="13" y="7" width="3" height="10" rx="0.5"/>
+            <rect x="19" y="3" width="2" height="14" rx="0.5"/>
+        </svg>
+        Laporan
+    </a>
 
-        </nav>
+</nav>
 
-        <!-- LOGOUT -->
-        <div class="mt-auto border-t border-[#E3EEEB] pt-5">
-            <form action="{{ route('admin.logout') }}" method="POST">
-                @csrf
 
-                <button type="submit"
-                    onclick="return confirm('Apakah Anda yakin ingin logout?')"
-                    class="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-red-600 transition hover:bg-red-50">
-                    Logout
-                </button>
-            </form>
-        </div>
+<!-- LOGOUT -->
+<div class="mt-auto border-t border-[#E3EEEB] pt-5">
+    <form action="{{ route('admin.logout') }}" method="POST">
+        @csrf
+
+        <button type="submit"
+            onclick="return confirm('Apakah Anda yakin ingin logout?')"
+            class="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-red-600 transition hover:bg-red-50">
+
+            <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5m5 5H3"/>
+            </svg>
+
+            Logout
+        </button>
+    </form>
+</div>
+
 
     </aside>
 
@@ -86,61 +123,119 @@
         @endif
 
         <!-- FILTER PENCARIAN -->
-        <div class="mb-6 rounded-xl border border-[#E3EEEB] bg-white p-6 shadow-sm">
+        
+<!-- FILTER PENCARIAN -->
+<div class="mb-6 rounded-xl border border-[#E3EEEB] bg-white p-6 shadow-sm">
 
-            <form action="{{ route('admin.pemesanan.index') }}"
-                  method="GET">
+    <form action="{{ route('admin.pemesanan.index') }}" method="GET">
 
-                <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-4">
 
-                    <div>
-                        <label for="nama_pelanggan"
-                               class="mb-2 block text-sm font-medium text-[#14566A]">
-                            Nama Pelanggan
-                        </label>
+            <!-- NAMA PELANGGAN -->
+            <div>
+                <label for="nama_pelanggan"
+                       class="mb-2 block text-sm font-medium text-[#14566A]">
+                    Nama Pelanggan
+                </label>
 
-                        <input
-                            type="text"
-                            id="nama_pelanggan"
-                            name="nama_pelanggan"
-                            value="{{ request('nama_pelanggan') }}"
-                            placeholder="Cari nama pelanggan..."
-                            class="w-full rounded-lg border border-[#D7E5E1] px-4 py-3 text-sm outline-none transition focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10">
-                    </div>
+                <input
+                    type="text"
+                    id="nama_pelanggan"
+                    name="nama_pelanggan"
+                    value="{{ request('nama_pelanggan') }}"
+                    placeholder="Cari nama pelanggan..."
+                    class="w-full rounded-lg border border-[#D7E5E1] px-4 py-3 text-sm outline-none transition focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10">
+            </div>
 
-                    <div>
-                        <label for="tanggal"
-                               class="mb-2 block text-sm font-medium text-[#14566A]">
-                            Tanggal Kegiatan
-                        </label>
+            <!-- TANGGAL AWAL -->
+            <div>
+                <label for="tanggal_awal"
+                       class="mb-2 block text-sm font-medium text-[#14566A]">
+                    Tanggal Awal Pemesanan
+                </label>
 
-                        <input
-                            type="date"
-                            id="tanggal"
-                            name="tanggal"
-                            value="{{ request('tanggal') }}"
-                            class="w-full rounded-lg border border-[#D7E5E1] px-4 py-3 text-sm outline-none transition focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10">
-                    </div>
+                <input
+                    type="date"
+                    id="tanggal_awal"
+                    name="tanggal_awal"
+                    value="{{ request('tanggal_awal') }}"
+                    class="w-full rounded-lg border border-[#D7E5E1] px-4 py-3 text-sm outline-none transition focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10">
+            </div>
 
-                    <div class="flex items-end gap-2">
+            <!-- TANGGAL AKHIR -->
+            <div>
+                <label for="tanggal_akhir"
+                       class="mb-2 block text-sm font-medium text-[#14566A]">
+                    Tanggal Akhir Pemesanan
+                </label>
 
-                        <button type="submit"
-                            class="rounded-lg bg-[#087F83] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#14566A]">
-                            Cari
-                        </button>
+                <input
+                    type="date"
+                    id="tanggal_akhir"
+                    name="tanggal_akhir"
+                    value="{{ request('tanggal_akhir') }}"
+                    class="w-full rounded-lg border border-[#D7E5E1] px-4 py-3 text-sm outline-none transition focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10">
+            </div>
 
-                        <a href="{{ route('admin.pemesanan.index') }}"
-                           class="rounded-lg border border-[#D7E5E1] px-5 py-3 text-sm font-medium text-gray-600 transition hover:bg-gray-50">
-                            Reset
-                        </a>
+            <!-- TOMBOL -->
+            <div class="flex flex-wrap items-end gap-2">
 
-                    </div>
+                <!-- CARI -->
+                <button type="submit"
+                    class="rounded-lg bg-[#087F83] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#14566A]">
+                    Cari
+                </button>
 
-                </div>
+                <!-- RESET -->
+                <a href="{{ route('admin.pemesanan.index') }}"
+                   class="rounded-lg border border-[#D7E5E1] px-5 py-3 text-sm font-medium text-gray-600 transition hover:bg-gray-50">
+                    Reset
+                </a>
 
-            </form>
+            </div>
 
         </div>
+
+    </form>
+
+    <!-- EXPORT PDF -->
+    <div class="mt-4 border-t border-[#E3EEEB] pt-4">
+
+        <form action="{{ route('admin.pemesanan.exportPdf') }}" method="GET">
+
+            <input type="hidden" name="nama_pelanggan"
+                   value="{{ request('nama_pelanggan') }}">
+
+            <input type="hidden" name="tanggal_awal"
+                   value="{{ request('tanggal_awal') }}">
+
+            <input type="hidden" name="tanggal_akhir"
+                   value="{{ request('tanggal_akhir') }}">
+
+            <button type="submit"
+                class="inline-flex items-center gap-2 rounded-lg bg-red-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-700">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     class="h-5 w-5"
+                     fill="none"
+                     viewBox="0 0 24 24"
+                     stroke="currentColor">
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M12 16V4m0 12l-4-4m4 4l4-4M4 20h16"/>
+                </svg>
+
+                Export PDF
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
 
         <!-- TABEL PEMESANAN -->
         <div class="overflow-hidden rounded-xl border border-[#E3EEEB] bg-white shadow-sm">

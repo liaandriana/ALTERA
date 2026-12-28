@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -7,6 +6,8 @@ use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\DetailJadwalController;
 use App\Http\Controllers\PemesananController;
 use App\Http\Controllers\MidtransNotificationController;
+use App\Http\Controllers\FaqController;
+use App\Http\Controllers\Pelanggan\RiwayatPemesananController;
 
 use App\Models\ModelPemesanan;
 
@@ -14,6 +15,7 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\KegiatanController;
 use App\Http\Controllers\Admin\JadwalController;
 use App\Http\Controllers\Admin\PemesananController as AdminPemesananController;
+use App\Http\Controllers\Admin\FaqController as AdminFaqController;
 
 use App\Http\Controllers\Pelanggan\GoogleAuthController;
 
@@ -29,6 +31,10 @@ Route::get('/', [KatalogController::class, 'index'])
 // Detail kegiatan dan jadwal wisata
 Route::get('/kegiatan/{id_kegiatan}', [DetailJadwalController::class, 'index'])
     ->name('kegiatan.detail');
+
+ // FAQ Pelanggan
+        Route::get('/faq', [FaqController::class, 'index'])
+        ->name('faq.index');
 
 
 // ==================================================
@@ -76,6 +82,11 @@ Route::get('/pemesanan/{id_pemesanan}/status', function ($id_pemesanan) {
     ]);
 })->middleware('auth')->name('pemesanan.status');
 
+// Riwayat Pemesanan Pelanggan
+Route::get('/riwayat-pemesanan', [RiwayatPemesananController::class, 'index'])
+    ->middleware('auth')
+    ->name('riwayat.index');
+
 
 // ==================================================
 // WEBHOOK MIDTRANS
@@ -121,8 +132,21 @@ Route::middleware('admin')
         Route::resource('jadwal', JadwalController::class)
             ->except(['show']);
 
+        
         // Pemantauan data pemesanan
         Route::get('/pemesanan', [AdminPemesananController::class, 'index'])
             ->name('pemesanan.index');
 
+        // Ekspor laporan pemesanan PDF
+        Route::get('/pemesanan/export-pdf', [
+            AdminPemesananController::class,
+            'exportPdf'
+        ])->name('pemesanan.exportPdf');
+
+        
+        // Pengelolaan FAQ
+        Route::resource('faq', AdminFaqController::class)->except(['show']);
+
+       
     });
+

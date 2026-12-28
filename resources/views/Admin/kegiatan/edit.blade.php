@@ -248,16 +248,19 @@
                     <select id="status_kegiatan"
                             name="status_kegiatan"
                             class="w-full rounded-lg border border-[#D5E5E1] bg-white px-4 py-3 
-                            text-sm outline-none focus:border-[#087F83] focus:ring-2 focus:ring-[#087F83]/10"
+                            text-sm outline-none focus:border-[#087F83] focus:ring-2 
+                            focus:ring-[#087F83]/10"
                             required>
 
                         <option value="aktif"
-                            {{ old('status_kegiatan', $kegiatan->status_kegiatan) == 'aktif' ? 'selected' : '' }}>
+                            {{ old('status_kegiatan', $kegiatan->status_kegiatan) == 'aktif' ? 
+                            'selected' : '' }}>
                             Aktif
                         </option>
 
                         <option value="nonaktif"
-                            {{ old('status_kegiatan', $kegiatan->status_kegiatan) == 'nonaktif' ? 'selected' : '' }}>
+                            {{ old('status_kegiatan', $kegiatan->status_kegiatan) 
+                            == 'nonaktif' ? 'selected' : '' }}>
                             Nonaktif
                         </option>
 
@@ -273,12 +276,14 @@
                 <div class="flex justify-end gap-3 border-t border-[#E3EEEB] pt-6">
 
                     <a href="{{ route('admin.kegiatan.index') }}"
-                       class="rounded-lg border border-[#D5E5E1] px-5 py-3 text-sm font-medium text-gray-600 hover:bg-gray-50">
+                       class="rounded-lg border border-[#D5E5E1] px-5 py-3 text-sm 
+                       font-medium text-gray-600 hover:bg-gray-50">
                         Batal
                     </a>
 
                     <button type="submit"
-                            class="rounded-lg bg-[#087F83] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#14566A]">
+                            class="rounded-lg bg-[#087F83] px-6 py-3 text-sm 
+                            font-semibold text-white shadow-sm transition hover:bg-[#14566A]">
                         Simpan Perubahan
                     </button>
 
