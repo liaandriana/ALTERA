@@ -26,6 +26,11 @@ return Application::configure(basePath: dirname(__DIR__))
         );
 
     })
-    ->withExceptions(function (Exceptions $exceptions): void {
-        //
-    })->create();
+    ->withExceptions(function (Exceptions $exceptions) {
+    // sementara, untuk mencari penyebab error 500
+    $exceptions->report(function (\Throwable $e) {
+        error_log('CEK_ERROR: ' . get_class($e) . ' | '
+            . substr($e->getMessage(), 0, 600) . ' | '
+            . $e->getFile() . ':' . $e->getLine());
+    })->stop();
+})->create();
