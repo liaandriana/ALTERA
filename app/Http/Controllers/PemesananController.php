@@ -51,7 +51,7 @@ class PemesananController extends Controller
                 ->with('error', 'Pilihan jadwal atau jumlah peserta tidak valid.');
         }
 
-        return view('Pelanggan.login', compact(
+        return view('pelanggan.login', compact(
             'detail',
             'jadwalTerpilih',
             'jumlahPeserta'
@@ -215,7 +215,7 @@ class PemesananController extends Controller
 
         $transaksi = $midtrans->createTransaction($params);
 
-        return view('Pelanggan.pemesanan.pembayaran', [
+        return view('pelanggan.pemesanan.pembayaran', [
             'snapToken' => $transaksi->token,
             'clientKey' => config('midtrans.client_key'),
             'pemesanan' => $hasil['pemesanan'],

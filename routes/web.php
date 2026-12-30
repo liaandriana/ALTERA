@@ -18,6 +18,7 @@ use App\Http\Controllers\Admin\PemesananController as AdminPemesananController;
 use App\Http\Controllers\Admin\FaqController as AdminFaqController;
 
 use App\Http\Controllers\Pelanggan\GoogleAuthController;
+use Illuminate\Support\Facades\Auth;
 
 
 // ==================================================
@@ -75,11 +76,14 @@ Route::post('/pemesanan/{id_jadwal}', [PemesananController::class, 'store'])
 
 // Memeriksa status pembayaran terbaru
 Route::get('/pemesanan/{id_pemesanan}/status', function ($id_pemesanan) {
-    $pemesanan = ModelPemesanan::findOrFail($id_pemesanan);
+    $pemesanan = ModelPemesanan::with('pelanggan')->findOrFail($id_pemesanan);
 
-    return response()->json([
-        'status' => $pemesanan->status_pemesanan,
-    ]);
+    /** @var \App\Models\Pelanggan|\App\Models\User|null $user */
+    $user = Auth::user();
+
+    abort_unless($pemesanan->pelanggan?->email === $user?->email, 403);
+
+    return response()->json(['status' => $pemesanan->status_pemesanan]);
 })->middleware('auth')->name('pemesanan.status');
 
 // Riwayat Pemesanan Pelanggan
