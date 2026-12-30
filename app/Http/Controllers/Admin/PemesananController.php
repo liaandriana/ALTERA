@@ -59,7 +59,7 @@ class PemesananController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        return view('Admin.pemesanan.index', compact('pemesanan'));
+        return view('admin.pemesanan.index', compact('pemesanan'));
     }
 
     public function exportPdf(Request $request)
@@ -117,7 +117,7 @@ class PemesananController extends Controller
 
         // Membuat PDF
         $pdf = Pdf::loadView(
-            'Admin.pemesanan.laporan',
+            'admin.pemesanan.laporan',
             compact('pemesanan', 'filter')
         );
 
