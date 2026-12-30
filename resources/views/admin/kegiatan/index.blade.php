@@ -176,7 +176,7 @@
                                     @if ($item->gambar)
 
                                         <img
-                                            src="{{ asset('storage/' . $item->gambar) }}"
+                                            src="{{ Storage::disk('s3')->url($item->gambar) }}"
                                             alt="{{ $item->nama_kegiatan }}"
                                             class="h-14 w-14 rounded-lg object-cover">
 

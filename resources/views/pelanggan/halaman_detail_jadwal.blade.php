@@ -64,7 +64,7 @@
         <div class="mb-8 h-[250px] overflow-hidden rounded-2xl bg-[#EAF5F2] shadow-sm md:h-[400px]">
 
             @if ($detail->gambar)
-                <img src="{{ asset('storage/' . $detail->gambar) }}"
+                <img src="{{ Storage::disk('s3')->url($detail->gambar) }}"
                      alt="{{ $detail->nama_kegiatan }}"
                      class="h-full w-full object-cover">
             @else

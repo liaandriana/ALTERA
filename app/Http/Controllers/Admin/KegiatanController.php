@@ -62,7 +62,7 @@ class KegiatanController extends Controller
 
         // Menyimpan gambar ke storage
         $validated['gambar'] = $request->file('gambar')
-            ->store('kegiatan', 'public');
+            ->store('kegiatan', 's3');
 
         ModelKegiatan::create($validated);
 
@@ -114,11 +114,11 @@ class KegiatanController extends Controller
         // Mengganti gambar jika admin mengunggah gambar baru
         if ($request->hasFile('gambar')) {
             if ($kegiatan->gambar) {
-                Storage::disk('public')->delete($kegiatan->gambar);
+                Storage::disk('s3')->delete($kegiatan->gambar);
             }
 
             $validated['gambar'] = $request->file('gambar')
-                ->store('kegiatan', 'public');
+                ->store('kegiatan', 's3');
         }
 
         $kegiatan->update($validated);
@@ -134,7 +134,7 @@ class KegiatanController extends Controller
         $kegiatan = ModelKegiatan::findOrFail($id);
 
         if ($kegiatan->gambar) {
-            Storage::disk('public')->delete($kegiatan->gambar);
+            Storage::disk('s3')->delete($kegiatan->gambar);
         }
 
         $kegiatan->delete();
@@ -144,4 +144,3 @@ class KegiatanController extends Controller
             ->with('success', 'Kegiatan berhasil dihapus');
     }
 }
-

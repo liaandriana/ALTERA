@@ -212,7 +212,7 @@
                     <div class="relative h-52 overflow-hidden bg-[#EAF5F2]">
 
                         @if ($item->gambar)
-                            <img src="{{ asset('storage/' . $item->gambar) }}"
+                            <img src="{{ Storage::disk('s3')->url($item->gambar) }}"
                                  alt="{{ $item->nama_kegiatan }}"
                                  class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
                         @else

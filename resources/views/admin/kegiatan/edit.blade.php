@@ -111,7 +111,7 @@
                     @if ($kegiatan->gambar)
                         <div class="mb-3">
                             <p class="mb-2 text-xs text-gray-500">Gambar saat ini:</p>
-                            <img src="{{ asset('storage/' . $kegiatan->gambar) }}"
+                            <img src="{{ Storage::disk('s3')->url($kegiatan->gambar) }}"
                                  alt="{{ $kegiatan->nama_kegiatan }}"
                                  class="h-40 w-64 rounded-lg border border-[#E3EEEB] 
                                  object-cover">

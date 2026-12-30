@@ -325,7 +325,7 @@
                 <!-- FOTO KEGIATAN -->
                 <div class="h-40 bg-[#eaf5f0] overflow-hidden">
                     <img
-                        src="{{ asset('storage/' . $jadwal->kegiatan->gambar) }}"
+                        src="{{ Storage::disk('s3')->url($jadwal->kegiatan->gambar) }}"
                         alt="{{ $jadwal->kegiatan->nama_kegiatan }}"
                         class="w-full h-full object-cover">
                 </div>

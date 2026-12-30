@@ -96,7 +96,7 @@
                     <div class="h-48 md:h-44 overflow-hidden bg-[#eaf5f0]">
 
                         <img
-                            src="{{ asset('storage/' . $detail->gambar) }}"
+                            src="{{ Storage::disk('s3')->url($detail->gambar) }}"
                             alt="{{ $detail->nama_kegiatan }}"
                             class="w-full h-full object-cover"
                         >
