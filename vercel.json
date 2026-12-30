@@ -20,7 +20,7 @@
       "dest": "/public/css/$1"
     },
     {
-      "src": "/images/(.*)",
+      "src": "/image/(.*)",
       "dest": "/public/images/$1"
     },
     {
