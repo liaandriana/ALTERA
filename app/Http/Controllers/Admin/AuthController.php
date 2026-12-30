@@ -71,6 +71,9 @@ class AuthController extends Controller
             'admin_username' => $admin->username,
         ]);
 
+        error_log('CEK_LOGIN: driver=' . config('session.driver')
+    . ' | admin_id=' . var_export(session('admin_id'), true));
+
         return redirect()->route('admin.kegiatan.index');
     }
 
