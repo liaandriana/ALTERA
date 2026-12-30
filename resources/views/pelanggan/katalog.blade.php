@@ -21,8 +21,8 @@
     <header class="sticky top-0 z-50 border-b border-gray-100 bg-white">
         <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
 
-            <a href="{{ url('/katalog') }}">
-                <img src="{{ asset('image/logo-altera.png') }}"
+            <a href="{{ route('katalog.index') }}">
+                <img src="{{ Storage::disk('s3')->url('logo-altera.png') }}"
                      alt="ALTERA"
                      class="h-12 w-auto object-contain">
             </a>
@@ -130,19 +130,19 @@
                 <!-- HERO SLIDER -->
                 <div class="relative h-[350px] overflow-hidden rounded-3xl shadow-xl lg:h-[450px]">
 
-                    <img src="{{ asset('image/hero-canyoning.jpg') }}"
+                    <img src="{{ Storage::disk('s3')->url('hero-canyoning.jpg') }}"
                          alt="Canyoning"
                          class="hero-slide absolute inset-0 h-full w-full object-cover opacity-100 transition-opacity duration-1000">
 
-                    <img src="{{ asset('image/hero-kayaking.jpg') }}"
+                    <img src="{{ Storage::disk('s3')->url('hero-kayaking.jpg') }}"
                          alt="Kayaking"
                          class="hero-slide absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-1000">
 
-                    <img src="{{ asset('image/hero-viaferrata.jpg') }}"
+                    <img src="{{ Storage::disk('s3')->url('hero-viaferrata.jpg') }}"
                          alt="Via Ferrata"
                          class="hero-slide absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-1000">
 
-                    <img src="{{ asset('image/hero-rope.jpg') }}"
+                    <img src="{{ Storage::disk('s3')->url('hero-rope.jpg') }}"
                          alt="Rope"
                          class="hero-slide absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-1000">
 
@@ -304,7 +304,7 @@
     <!-- FOOTER -->
     <footer class="bg-[#14566A] px-6 py-8 text-center text-white">
 
-        <img src="{{ asset('image/logo-altera.png') }}"
+        <img src="{{ Storage::disk('s3')->url('logo-altera.png') }}"
              alt="ALTERA"
              class="mx-auto mb-4 h-12 w-auto object-contain">
 

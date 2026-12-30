@@ -16,7 +16,7 @@
         <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
 
             <a href="{{ route('katalog.index') }}">
-                <img src="{{ asset('image/logo-altera.png') }}"
+                <img src="{{ Storage::disk('s3')->url('logo-altera.png') }}"
                      alt="ALTERA"
                      class="h-12 w-auto object-contain">
             </a>
@@ -249,7 +249,7 @@
     <!-- FOOTER -->
     <footer class="bg-[#14566A] px-6 py-8 text-center text-white">
 
-        <img src="{{ asset('image/logo-altera.png') }}"
+        <img src="{{ Storage::disk('s3')->url('logo-altera.png') }}"
              alt="ALTERA"
              class="mx-auto mb-4 h-12 w-auto object-contain">
 

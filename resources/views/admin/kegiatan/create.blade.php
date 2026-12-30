@@ -19,7 +19,7 @@
         <!-- LOGO -->
         <div class="mb-10 flex justify-center px-2">
             <img
-                src="{{ asset('image/logo-altera.png') }}"
+                src="{{ Storage::disk('s3')->url('logo-altera.png') }}"
                 alt="Logo ALTERA"
                 class="h-auto w-44 object-contain"
             >

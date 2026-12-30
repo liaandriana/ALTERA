@@ -20,7 +20,7 @@
     <header class="bg-white border-b border-gray-200">
         <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
 
-            <img src="{{ asset('image/logo-altera.png') }}"
+            <img src="{{ Storage::disk('s3')->url('logo-altera.png') }}"
             alt="Logo ALTERA"
             class="h-10 w-auto object-contain">
 

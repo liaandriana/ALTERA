@@ -17,7 +17,7 @@
     <aside class="fixed inset-y-0 left-0 z-20 flex w-64 flex-col border-r border-[#E3EEEB] bg-white px-5 py-7">
 
         <div class="mb-10 flex justify-center px-2">
-            <img src="{{ asset('image/logo-altera.png') }}"
+            <img src="{{ Storage::disk('s3')->url('logo-altera.png') }}"
                  alt="Logo ALTERA"
                  class="h-auto w-44 object-contain">
         </div>

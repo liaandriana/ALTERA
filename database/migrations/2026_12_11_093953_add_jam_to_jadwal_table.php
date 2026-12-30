@@ -8,19 +8,19 @@ return new class extends Migration
 {
     public function up(): void
     {
-        if (! Schema::hasColumn('jadwal', 'jam')) {
-            Schema::table('jadwal', function (Blueprint $table) {
-                $table->time('jam')->nullable()->after('tanggal');
-            });
-        }
+        Schema::table('jadwal', function (Blueprint $table) {
+            if (!Schema::hasColumn('jadwal', 'jam')) {
+                $table->time('jam');
+            }
+        });
     }
 
     public function down(): void
     {
-        if (Schema::hasColumn('jadwal', 'jam')) {
-            Schema::table('jadwal', function (Blueprint $table) {
+        Schema::table('jadwal', function (Blueprint $table) {
+            if (Schema::hasColumn('jadwal', 'jam')) {
                 $table->dropColumn('jam');
-            });
-        }
+            }
+        });
     }
 };

@@ -15,7 +15,7 @@
         <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
 
             <a href="{{ url('/') }}">
-                <img src="{{ asset('image/logo-altera.png') }}"
+                <img src="{{ Storage::disk('s3')->url('logo-altera.png') }}"
                      alt="ALTERA"
                      class="h-12 w-auto object-contain">
             </a>
@@ -373,7 +373,7 @@
         <div class="mx-auto grid max-w-7xl gap-8 md:grid-cols-3">
 
             <div>
-                <img src="{{ asset('image/logo-altera.png') }}"
+                <img src="{{ Storage::disk('s3')->url('logo-altera.png') }}"
                      alt="ALTERA"
                      class="mb-4 h-12 w-auto object-contain">
 
